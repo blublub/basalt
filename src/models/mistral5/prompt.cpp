@@ -840,7 +840,7 @@ void PromptPath::open_locked() {
         basalt::log::info("basalt mistral5", "prompt path: experts in pageable RAM are copied in through %llu MiB of page-locked memory",
                           (unsigned long long) (bytes >> 20));
     else
-        basalt::log::warn("basalt mistral5", "prompt path: experts in pageable RAM are copied in from there, at about half the rate (%s)", why.c_str());
+        basalt::log::warn("basalt mistral5", "prompt path: experts in pageable RAM are copied in from there, below the rate of the link (%s)", why.c_str());
 }
 
 // The pageable experts of turn `q` into its page-locked half, and from there onto the batch of copies. The half is free once the

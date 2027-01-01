@@ -237,7 +237,7 @@ private:
     int group_ = 0;                     // group(): experts a staging half holds, 0 for whole layers
     bool group_met_ = false;            // a read of this start was staged in groups
     int group_rows_ = kMaxChunk;        // the widest chunk whose buffers opened beside the groups
-    // Copies from RAM the driver did not page-lock run at about half the link's rate. In groups they go through two page-locked
+    // Copies from RAM the driver did not page-lock do not fill the link. In groups they go through two page-locked
     // halves the host's threads fill, one while the other is on the link. Opened once; null: copied from where they are.
     uint8_t* locked_h_ = nullptr;
     bool locked_asked_ = false;
